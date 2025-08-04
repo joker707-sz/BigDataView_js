@@ -83,7 +83,7 @@ app.get('/', async (req, res) =>
         ];
         res.render('show_index', { show_list_temp: showListTemp });
     } catch (error) {
-        console.error('读取Excel失败：', error);
+        console.error('读取Excel失败:', error);
         res.status(500).send('服务器错误：无法读取数据');
     }
 });

@@ -136,7 +136,7 @@ function echarts_map()
                             )
                         }, 
                         {   //起点
-                            name: 'item[0]',
+                            name: item[0],
                             type: 'scatter',
                             coordinateSystem: 'geo',
                             zlevel: 2,
@@ -196,12 +196,14 @@ function echarts_map()
                 tooltip: 
                 {
                     trigger: 'item',
-                    formatter: function(params) 
-                    {
-                        // params.value 即为 {c} 对应的数组
-                        const firstElement = params.value[2]; // 获取数组第一个元素
-                        return firstElement; // 显示第一个元素
-                    }
+                    formatter: function(params) {
+                        // 检查 params.value 是否存在且长度足够
+                    if (params.value && Array.isArray(params.value) && params.value.length >= 3) {
+                        return params.value[2]; // 只在完全有效时返回数值
+                        } else {
+                            return ''; // 无效时返回空，避免报错
+                        }
+                    },
                 },
                 //线颜色及飞行轨道颜色
                 visualMap: 
